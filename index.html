@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Propuesta de Contrato a Término Indefinido • GTH</title>
+
+    <!-- Google Fonts: Playfair Display (títulos elegantes) y Plus Jakarta Sans (textos modernos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS para utilidades de layout responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =========================================================
+           PALETA DE COLORES Y ESTILOS PERSONALIZADOS
+           ========================================================= */
+        :root {
+            --color-cream: #FFF9F5;
+            --color-blush: #FDE8EC;
+            --color-coral: #E87A82;
+            --color-wine: #590D22;
+            --color-wine-mid: #800F2F;
+            --color-gold: #C69C6D;
+            --color-gold-light: #E8D2B5;
+            --glass-bg: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.92);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #FFF9F5 0%, #FDE8EC 48%, #F8D5DE 100%);
+            color: var(--color-wine);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Corazones y partículas doradas flotantes en el fondo */
+        .particles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-particle {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.42;
+            }
+            85% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(22deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Tarjeta principal Glassmorphism */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid var(--glass-border);
+            box-shadow:
+                0 22px 48px rgba(89, 13, 34, 0.08),
+                0 4px 14px rgba(198, 156, 109, 0.14);
+            border-radius: 28px;
+        }
+
+        /* Badge institucional con acento dorado */
+        .gth-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.42rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(198, 156, 109, 0.45);
+            color: var(--color-wine-mid);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(198, 156, 109, 0.12);
+        }
+
+        /* Transiciones suaves entre pasos */
+        .step-screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px) scale(0.985);
+            transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 100%;
+        }
+
+        .step-screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-screen.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Latido suave */
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.14); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+        }
+
+        /* Botones */
+        .btn-primary {
+            background: linear-gradient(135deg, #A4133C 0%, #590D22 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(89, 13, 34, 0.28);
+            border: 1px solid rgba(232, 210, 181, 0.3);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(89, 13, 34, 0.36);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-wine);
+            border: 1.5px solid rgba(89, 13, 34, 0.2);
+            box-shadow: 0 6px 18px rgba(89, 13, 34, 0.08);
+            transition: left 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+            cursor: pointer;
+            z-index: 40;
+        }
+
+        /* Barra de progreso superior */
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background: rgba(89, 13, 34, 0.1);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 25%;
+            background: linear-gradient(90deg, #C69C6D, #A4133C);
+            border-radius: 999px;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Marco de foto en cada cláusula */
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 4.2;
+            max-height: 290px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #FFF0F3 0%, #FDE2E8 100%);
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 12px 26px rgba(89, 13, 34, 0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.25rem;
+            color: var(--color-wine-mid);
+            background: radial-gradient(circle at top right, #FFF9F5 0%, #FDE8EC 55%, #F7CCD6 100%);
+        }
+
+        .camera-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--color-wine);
+            border: 1px solid rgba(198, 156, 109, 0.45);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            z-index: 10;
+        }
+
+        .camera-btn:hover, .camera-btn:active {
+            transform: scale(1.08);
+        }
+
+        /* Dots indicadores de cláusula */
+        .clause-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(89, 13, 34, 0.18);
+            transition: all 0.3s ease;
+        }
+
+        .clause-dot.active {
+            width: 24px;
+            background: linear-gradient(90deg, #C69C6D, #800F2F);
+        }
+
+        /* Documento Oficial: Acta de Vinculación */
+        .contract-doc {
+            background: #FFFDFA;
+            border: 1.5px solid rgba(198, 156, 109, 0.55);
+            border-radius: 22px;
+            position: relative;
+            box-shadow: 0 14px 34px rgba(89, 13, 34, 0.1);
+            overflow: hidden;
+        }
+
+        .contract-doc::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px dashed rgba(198, 156, 109, 0.4);
+            border-radius: 17px;
+            pointer-events: none;
+        }
+
+        .seal-badge {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--color-gold);
+            background: radial-gradient(circle, #FFF9F5 0%, #F4E4CE 100%);
+            color: var(--color-wine);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 7.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(198, 156, 109, 0.25);
+            transform: rotate(-8deg);
+        }
+
+        /* Toast de mensajes divertidos de GTH */
+        .gth-toast {
+            min-height: 30px;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        /* Canvas de confeti */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <!-- Partículas y corazones flotantes -->
+    <div id="particlesBg" class="particles-container" aria-hidden="true"></div>
+
+    <!-- Canvas de confeti -->
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <!-- Contenedor principal Mobile-First -->
+    <main class="w-full max-w-md mx-auto relative z-10 flex flex-col gap-4">
+
+        <!-- Barra de progreso -->
+        <div id="progressWrapper" class="px-2 transition-opacity duration-500">
+            <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#800F2F]/75 mb-1.5 px-1">
+                <span id="stepLabel">Convocatoria</span>
+                <span id="stepCounter">Paso 1 / 4</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             PASO 1: PORTADA / CONVOCATORIA EXPRESS
+             ===================================================== -->
+        <section id="step-1" class="step-screen active visible glass-card p-7 sm:p-8 text-center">
+            <div class="gth-badge mb-5">
+                <span>✦</span>
+                <span>Ticket de alta prioridad • TI → GTH</span>
+            </div>
+            <h1 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-[#590D22] leading-snug mb-3">
+                Propuesta de Contrato a Término Indefinido
+            </h1>
+            <p class="text-[#590D22]/85 text-sm sm:text-base leading-relaxed mb-4 font-normal">
+                Ticket de alta prioridad enviado desde TI hacia Gestión del Talento Humano (GTH).
+            </p>
+
+            <div class="rounded-2xl bg-white/75 border border-[#C69C6D]/40 px-4 py-3.5 mb-7 shadow-sm">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-[#C69C6D] font-bold mb-1">
+                    Resumen del Perfil · <span id="introMyName" class="text-[#800F2F]">Jhon Eduar</span> → <span id="introHerName" class="text-[#800F2F]">Stephania</span>
+                </p>
+                <p class="font-serif-elegant italic text-sm sm:text-[15px] text-[#590D22] leading-snug">
+                    “Candidato con pocas salidas y pocos cafés en el historial, pero con resultados sobresalientes.”
+                </p>
+            </div>
+
+            <button type="button" onclick="goToStep(2)" class="btn-primary w-full py-3.5 px-6 rounded-full text-sm sm:text-base font-semibold tracking-wide">
+                Revisar propuesta →
+            </button>
+        </section>
+
+        <!-- =====================================================
+             PASO 2: TRES CLÁUSULAS CON ESPACIOS PARA FOTOS
+             ===================================================== -->
+        <section id="step-2" class="step-screen glass-card p-5 sm:p-6 text-center">
+            <div class="flex items-center justify-between w-full mb-3 px-1">
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[#C69C6D]">
+                    Borrador de Contrato
+                </span>
+                <span id="clauseCounterText" class="text-xs font-medium text-[#800F2F]/75">
+                    1 de 3
+                </span>
+            </div>
+
+            <!-- Contenedor de la tarjeta activa de cláusula -->
+            <div id="clauseCardContainer" class="w-full">
+                <!-- Cláusula 1 -->
+                <div id="clause-0" class="clause-slide w-full">
+                    <div class="photo-frame mb-4">
+                        <img id="img-photo-0" src="" alt="Recuerdo 1" class="hidden">
+                        <div id="placeholder-photo-0" class="photo-placeholder">
+                            <svg class="w-11 h-11 mb-2.5 text-[#800F2F]/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"/>
+                            </svg>
+                            <p class="font-serif-elegant text-base font-semibold">Evidencia #1</p>
+                            <p class="text-[11px] opacity-75 mt-0.5">Toca la cámara para cargar una foto</p>
+                        </div>
+                        <button type="button" class="camera-btn" onclick="triggerPhotoUpload(0)" aria-label="Subir foto 1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </button>
+                        <input type="file" id="upload-0" accept="image/*" class="hidden" onchange="handlePhotoSelected(event, 0)">
+                    </div>
+                    <h2 class="font-serif-elegant text-xl font-bold text-[#590D22] mb-2">
+                        Cláusula 1 — Cargo
+                    </h2>
+                    <p class="text-sm text-[#590D22]/80 leading-relaxed px-2 min-h-[60px]">
+                        Novia oficial (con exclusividad y derecho a elegir planes).
+                    </p>
+                </div>
+
+                <!-- Cláusula 2 -->
+                <div id="clause-1" class="clause-slide w-full hidden">
+                    <div class="photo-frame mb-4">
+                        <img id="img-photo-1" src="" alt="Recuerdo 2" class="hidden">
+                        <div id="placeholder-photo-1" class="photo-placeholder">
+                            <svg class="w-11 h-11 mb-2.5 text-[#800F2F]/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                            </svg>
+                            <p class="font-serif-elegant text-base font-semibold">Evidencia #2</p>
+                            <p class="text-[11px] opacity-75 mt-0.5">Toca la cámara para cargar una foto</p>
+                        </div>
+                        <button type="button" class="camera-btn" onclick="triggerPhotoUpload(1)" aria-label="Subir foto 2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </button>
+                        <input type="file" id="upload-1" accept="image/*" class="hidden" onchange="handlePhotoSelected(event, 1)">
+                    </div>
+                    <h2 class="font-serif-elegant text-xl font-bold text-[#590D22] mb-2">
+                        Cláusula 2 — Duración
+                    </h2>
+                    <p class="text-sm text-[#590D22]/80 leading-relaxed px-2 min-h-[60px]">
+                        Término indefinido, sin periodo de prueba y con renovación automática.
+                    </p>
+                </div>
+
+                <!-- Cláusula 3 -->
+                <div id="clause-2" class="clause-slide w-full hidden">
+                    <div class="photo-frame mb-4">
+                        <img id="img-photo-2" src="" alt="Recuerdo 3" class="hidden">
+                        <div id="placeholder-photo-2" class="photo-placeholder">
+                            <svg class="w-11 h-11 mb-2.5 text-[#800F2F]/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                            </svg>
+                            <p class="font-serif-elegant text-base font-semibold">Evidencia #3</p>
+                            <p class="text-[11px] opacity-75 mt-0.5">Toca la cámara para cargar una foto</p>
+                        </div>
+                        <button type="button" class="camera-btn" onclick="triggerPhotoUpload(2)" aria-label="Subir foto 3">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </button>
+                        <input type="file" id="upload-2" accept="image/*" class="hidden" onchange="handlePhotoSelected(event, 2)">
+                    </div>
+                    <h2 class="font-serif-elegant text-xl font-bold text-[#590D22] mb-2">
+                        Cláusula 3 — Beneficios
+                    </h2>
+                    <p class="text-sm text-[#590D22]/80 leading-relaxed px-2 min-h-[60px]">
+                        Soporte técnico e incondicional 24/7 (sin tener que abrir ticket ni hacer fila) y risas garantizadas sin agenda previa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Indicadores de tarjeta -->
+            <div class="flex items-center justify-center gap-2 my-4">
+                <button type="button" class="clause-dot active" onclick="showClause(0)" aria-label="Ver Cláusula 1"></button>
+                <button type="button" class="clause-dot" onclick="showClause(1)" aria-label="Ver Cláusula 2"></button>
+                <button type="button" class="clause-dot" onclick="showClause(2)" aria-label="Ver Cláusula 3"></button>
+            </div>
+
+            <!-- Botones de navegación -->
+            <div class="flex w-full gap-3">
+                <button type="button" id="btnClausePrev" onclick="prevClause()" class="px-5 py-3.5 rounded-full bg-white/80 text-[#590D22] text-sm font-medium border border-[#590D22]/15">
+                    Atrás
+                </button>
+                <button type="button" id="btnClauseNext" onclick="nextClause()" class="btn-primary flex-1 py-3.5 px-5 rounded-full text-sm sm:text-base font-semibold">
+                    Siguiente cláusula →
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PASO 3: LA GRAN PREGUNTA
+             ===================================================== -->
+        <section id="step-3" class="step-screen glass-card p-7 sm:p-8 text-center">
+            <div class="gth-badge mb-5">
+                <span>✒️</span>
+                <span>Aprobación Final de GTH</span>
+            </div>
+
+            <div class="mb-4">
+                <svg class="w-16 h-16 mx-auto text-[#800F2F] heart-beat drop-shadow-md" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <h2 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-[#590D22] leading-snug mb-3">
+                Propuesta de contrato a término indefinido:<br>
+                <span id="questionHerName">Stephania</span>, ¿aceptas el cargo de novia?
+            </h2>
+
+            <!-- Mensaje divertido cuando intenta pulsar "No" -->
+            <p id="gthToastMsg" class="gth-toast text-xs font-medium text-[#A4133C] mb-6 px-2 opacity-0">
+                &nbsp;
+            </p>
+
+            <!-- Botones -->
+            <div class="flex flex-col items-center justify-center gap-4 w-full min-h-[120px]">
+                <button id="btnYes" type="button" onclick="acceptContract()" class="btn-primary py-3.5 px-7 rounded-full text-sm sm:text-base font-semibold transition-transform duration-300 shadow-lg w-full max-w-[280px]">
+                    ¡Sí, acepto! 💖
+                </button>
+                <button id="btnNo" type="button" class="btn-no py-2.5 px-7 rounded-full text-sm font-medium">
+                    No
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PASO 4: CELEBRACIÓN Y ACTA DE VINCULACIÓN OFICIAL
+             ===================================================== -->
+        <section id="step-4" class="step-screen glass-card p-6 sm:p-7 text-center">
+            <div class="text-4xl mb-2 heart-beat">🎉💍</div>
+            <h2 class="font-serif-elegant text-2xl sm:text-3xl font-bold text-[#590D22] mb-1">
+                ¡Contratación Aprobada!
+            </h2>
+            <p class="text-xs sm:text-sm text-[#800F2F]/80 mb-5">
+                Toma un pantallazo y guarda tu comprobante oficial
+            </p>
+
+            <!-- Documento / Acta de Vinculación -->
+            <div class="contract-doc w-full p-5 sm:p-6 text-left mb-5 relative">
+                <div class="flex items-start justify-between border-b border-[#C69C6D]/35 pb-3 mb-4 gap-2">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.18em] text-[#C69C6D] font-bold">
+                            Acta de Vinculación Oficial
+                        </p>
+                        <h3 class="font-serif-elegant text-xl font-bold text-[#590D22] mt-0.5">
+                            Contrato Indefinido
+                        </h3>
+                        <p class="text-[11px] text-[#800F2F]/80 mt-1">
+                            Alianza oficial aprobada entre GTH (<span id="allianceHerName">Stephania</span>) y TI (<span id="allianceMyName">Jhon Eduar</span>).
+                        </p>
+                    </div>
+                    <div class="seal-badge shrink-0">
+                        <span>APROBADO</span>
+                        <span>GTH & TI</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 text-xs sm:text-sm text-[#590D22]/85 mb-5">
+                    <div class="flex justify-between gap-2 border-b border-dashed border-[#C69C6D]/25 pb-1.5">
+                        <span class="text-[#800F2F]/70 font-medium">N.° de Contrato:</span>
+                        <span id="contractNumber" class="font-semibold text-[#590D22]">GTH-2026-001</span>
+                    </div>
+                    <div class="flex justify-between gap-2 border-b border-dashed border-[#C69C6D]/25 pb-1.5">
+                        <span class="text-[#800F2F]/70 font-medium">Fecha de Inicio:</span>
+                        <span id="contractDate" class="font-semibold text-[#590D22]"></span>
+                    </div>
+                    <div class="flex justify-between gap-2 border-b border-dashed border-[#C69C6D]/25 pb-1.5">
+                        <span class="text-[#800F2F]/70 font-medium">Cargo:</span>
+                        <span class="font-semibold text-[#590D22] text-right">Novia Oficial (Indefinido)</span>
+                    </div>
+                    <div class="flex justify-between gap-2 border-b border-dashed border-[#C69C6D]/25 pb-1.5">
+                        <span class="text-[#800F2F]/70 font-medium">Contratada:</span>
+                        <span id="contractHerName" class="font-serif-elegant italic font-bold text-[#800F2F]"></span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span class="text-[#800F2F]/70 font-medium">Candidato Elegido:</span>
+                        <span id="contractMyName" class="font-serif-elegant italic font-bold text-[#800F2F]"></span>
+                    </div>
+                </div>
+
+                <!-- Cláusula extra destacada -->
+                <div class="rounded-xl bg-[#FFF6EE] border border-[#C69C6D]/40 px-3.5 py-2.5 mb-4 text-center">
+                    <p class="text-[9px] uppercase tracking-[0.16em] text-[#C69C6D] font-bold mb-0.5">
+                        Cláusula Extra Oficial
+                    </p>
+                    <p class="font-serif-elegant italic text-xs sm:text-sm text-[#590D22]">
+                        “Vale por muchos más cafés sin apuro y salidas pendientes.”
+                    </p>
+                </div>
+
+                <!-- Firmas simbólicas -->
+                <div class="grid grid-cols-2 gap-4 pt-3 mt-2 text-center">
+                    <div>
+                        <p id="sigHerName" class="font-serif-elegant italic text-base text-[#590D22] mb-0.5 truncate"></p>
+                        <div class="border-t border-[#590D22]/40 pt-1 text-[10px] uppercase tracking-wider text-[#800F2F]/70">
+                            Stephania (GTH)
+                        </div>
+                    </div>
+                    <div>
+                        <p id="sigMyName" class="font-serif-elegant italic text-base text-[#590D22] mb-0.5 truncate"></p>
+                        <div class="border-t border-[#590D22]/40 pt-1 text-[10px] uppercase tracking-wider text-[#800F2F]/70">
+                            Jhon Eduar (TI)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 w-full">
+                <button type="button" onclick="launchConfettiBurst()" class="btn-primary flex-1 py-3 px-5 rounded-full text-sm font-semibold">
+                    ¡Más confeti! 🎊
+                </button>
+                <button type="button" onclick="resetExperience()" class="py-3 px-5 rounded-full bg-white/80 text-[#590D22] text-sm font-medium border border-[#590D22]/15">
+                    Ver de nuevo
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         CONFIGURACIÓN FÁCIL Y LÓGICA INTERACTIVA
+         ========================================================= -->
+    <script>
+        /**
+         * =====================================================
+         * BLOQUE DE CONFIGURACIÓN (EDITA AQUÍ FÁCILMENTE)
+         * =====================================================
+         */
+        const CONFIG = {
+            // Cambia "Stephania" por su nombre o apodo cariñoso si deseas
+            nombreDeElla: "Stephania",
+            // Tu nombre
+            tuNombre: "Jhon Eduar",
+            // Fecha automática del día en español
+            fecha: new Date().toLocaleDateString('es-CO', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            }),
+            // Rutas de tus 3 fotos (colócalas en la misma carpeta del HTML)
+            fotos: {
+                foto1: "foto1.jpg",
+                foto2: "foto2.jpg",
+                foto3: "foto3.jpg"
+            }
+        };
+
+        // Mensajes rotativos con temática de Gestión del Talento Humano (GTH)
+        // Mensajes rotativos con temática de Gestión del Talento Humano (GTH) y TI
+        const GTH_REJECT_MESSAGES = [
+            "Error 404: Respuesta no encontrada en el servidor de TI.",
+            "Incidente escalado directamente a GTH.",
+            "Error 403: Candidato no contemplado para rechazo.",
+            "Rechazar oferta requiere comité."
+        ];
+
+        let currentStep = 1;
+        let currentClause = 0;
+        const totalClauses = 3;
+        let noAttempts = 0;
+        let yesScale = 1;
+
+        /**
+         * Inicializa la página al cargar
+         */
+        function initApp() {
+            // Poblar nombres y fecha desde CONFIG
+            const introHerName = document.getElementById('introHerName');
+            if (introHerName) introHerName.textContent = CONFIG.nombreDeElla;
+
+            const introMyName = document.getElementById('introMyName');
+            if (introMyName) introMyName.textContent = CONFIG.tuNombre;
+
+            const questionHerName = document.getElementById('questionHerName');
+            if (questionHerName) questionHerName.textContent = CONFIG.nombreDeElla;
+
+            document.getElementById('contractDate').textContent = CONFIG.fecha;
+            document.getElementById('contractHerName').textContent = CONFIG.nombreDeElla;
+            document.getElementById('contractMyName').textContent = CONFIG.tuNombre;
+            document.getElementById('sigHerName').textContent = CONFIG.nombreDeElla;
+            document.getElementById('sigMyName').textContent = CONFIG.tuNombre;
+
+            const allianceHerName = document.getElementById('allianceHerName');
+            if (allianceHerName) allianceHerName.textContent = CONFIG.nombreDeElla;
+
+            const allianceMyName = document.getElementById('allianceMyName');
+            if (allianceMyName) allianceMyName.textContent = CONFIG.tuNombre;
+            // Cargar fotos definidas en CONFIG.fotos (con fallback visual si no existen aún)
+            Object.values(CONFIG.fotos).forEach((src, index) => {
+                if (!src) return;
+                const img = document.getElementById(`img-photo-${index}`);
+                const placeholder = document.getElementById(`placeholder-photo-${index}`);
+                if (!img || !placeholder) return;
+
+                img.onload = () => {
+                    img.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                };
+                img.onerror = () => {
+                    img.classList.add('hidden');
+                    placeholder.classList.remove('hidden');
+                };
+                img.src = src;
+            });
+
+            // Partículas de fondo
+            createFloatingParticles();
+
+            // Botón "No" interactivo
+            setupRunawayNoButton();
+
+            // Canvas de confeti
+            resizeConfettiCanvas();
+            window.addEventListener('resize', resizeConfettiCanvas);
+        }
+
+        /**
+         * Navegación entre pasos principales (1 a 4)
+         */
+        function goToStep(stepNumber) {
+            const currentEl = document.getElementById(`step-${currentStep}`);
+            const nextEl = document.getElementById(`step-${stepNumber}`);
+            if (!nextEl) return;
+
+            if (stepNumber !== 3) {
+                resetNoButton();
+            }
+
+            currentEl.classList.remove('visible');
+            setTimeout(() => {
+                currentEl.classList.remove('active');
+                nextEl.classList.add('active');
+                requestAnimationFrame(() => nextEl.classList.add('visible'));
+            }, 220);
+
+            currentStep = stepNumber;
+            updateProgressBar(stepNumber);
+        }
+
+        function updateProgressBar(step) {
+            const wrapper = document.getElementById('progressWrapper');
+            const fill = document.getElementById('progressFill');
+            const counter = document.getElementById('stepCounter');
+            const label = document.getElementById('stepLabel');
+
+            if (step === 4) {
+                wrapper.style.opacity = '0';
+                wrapper.style.pointerEvents = 'none';
+                return;
+            }
+
+            wrapper.style.opacity = '1';
+            wrapper.style.pointerEvents = 'auto';
+            fill.style.width = `${(step / 4) * 100}%`;
+            counter.textContent = `Paso ${step} / 4`;
+
+            const labels = {
+                1: 'Convocatoria',
+                2: 'Cláusulas',
+                3: 'La Pregunta'
+            };
+            label.textContent = labels[step] || 'Contrato';
+        }
+
+        /**
+         * Control de las 3 tarjetas de cláusulas (Paso 2)
+         */
+        function showClause(index) {
+            currentClause = index;
+            for (let i = 0; i < totalClauses; i++) {
+                const slide = document.getElementById(`clause-${i}`);
+                if (slide) {
+                    slide.classList.toggle('hidden', i !== index);
+                }
+            }
+
+            const dots = document.querySelectorAll('.clause-dot');
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+
+            document.getElementById('clauseCounterText').textContent = `${index + 1} de ${totalClauses}`;
+
+            const nextBtn = document.getElementById('btnClauseNext');
+            nextBtn.textContent = index === totalClauses - 1
+                ? 'Continuar a la oferta →'
+                : 'Siguiente cláusula →';
+        }
+
+        function nextClause() {
+            if (currentClause < totalClauses - 1) {
+                showClause(currentClause + 1);
+            } else {
+                goToStep(3);
+            }
+        }
+
+        function prevClause() {
+            if (currentClause > 0) {
+                showClause(currentClause - 1);
+            } else {
+                goToStep(1);
+            }
+        }
+
+        /**
+         * Carga y previsualización de fotos desde el celular o PC
+         */
+        function triggerPhotoUpload(index) {
+            const input = document.getElementById(`upload-${index}`);
+            if (input) input.click();
+        }
+
+        function handlePhotoSelected(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = document.getElementById(`img-photo-${index}`);
+                const placeholder = document.getElementById(`placeholder-photo-${index}`);
+                if (img && placeholder) {
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /**
+         * Botón "No" esquivo con mensajes graciosos de GTH
+         */
+        function setupRunawayNoButton() {
+            const btnNo = document.getElementById('btnNo');
+            const btnYes = document.getElementById('btnYes');
+            const toast = document.getElementById('gthToastMsg');
+
+            const evadePointer = (e) => {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                // Mostrar mensaje rotativo de GTH
+                const msg = GTH_REJECT_MESSAGES[noAttempts % GTH_REJECT_MESSAGES.length];
+                toast.textContent = msg;
+                toast.style.opacity = '1';
+                noAttempts++;
+
+                // Crecimiento suave del botón "¡Sí, acepto el contrato!"
+                yesScale = Math.min(yesScale + 0.08, 1.32);
+                btnYes.style.transform = `scale(${yesScale})`;
+
+                // Posición aleatoria segura dentro del viewport visible
+                const margin = 16;
+                const rect = btnNo.getBoundingClientRect();
+                const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
+                const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
+
+                const randomX = Math.floor(Math.random() * (maxX - margin)) + margin;
+                const randomY = Math.floor(Math.random() * (maxY - margin)) + margin;
+
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = `${randomX}px`;
+                btnNo.style.top = `${randomY}px`;
+            };
+
+            btnNo.addEventListener('mouseenter', evadePointer);
+            btnNo.addEventListener('touchstart', evadePointer, { passive: false });
+            btnNo.addEventListener('click', evadePointer);
+        }
+
+        function resetNoButton() {
+            const btnNo = document.getElementById('btnNo');
+            const btnYes = document.getElementById('btnYes');
+            const toast = document.getElementById('gthToastMsg');
+
+            btnNo.style.position = '';
+            btnNo.style.left = '';
+            btnNo.style.top = '';
+            yesScale = 1;
+            noAttempts = 0;
+            btnYes.style.transform = 'scale(1)';
+            toast.style.opacity = '0';
+            toast.innerHTML = '&nbsp;';
+        }
+
+        /**
+         * Aceptar el contrato y celebrar
+         */
+        function acceptContract() {
+            resetNoButton();
+            goToStep(4);
+            launchConfettiBurst();
+            setTimeout(launchConfettiBurst, 650);
+        }
+
+        /**
+         * Reiniciar la experiencia desde el Paso 1
+         */
+        function resetExperience() {
+            resetNoButton();
+            showClause(0);
+            goToStep(1);
+        }
+
+        /**
+         * Partículas sutiles (corazones y destellos dorados)
+         */
+        function createFloatingParticles() {
+            const container = document.getElementById('particlesBg');
+            const symbols = ['❤', '✦', '♥', '·'];
+            const colors = ['#A4133C', '#C69C6D', '#E87A82', '#D4A373'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-particle';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.fontSize = `${11 + Math.random() * 15}px`;
+                el.style.color = colors[i % colors.length];
+                el.style.animationDuration = `${9 + Math.random() * 10}s`;
+                el.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(el);
+            }
+        }
+
+        /**
+         * =====================================================
+         * CONFETI EN CANVAS PURO (SIN LIBRERÍAS)
+         * =====================================================
+         */
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiRaf = null;
+
+        function resizeConfettiCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function launchConfettiBurst() {
+            const colors = ['#590D22', '#A4133C', '#E87A82', '#F7CCD6', '#C69C6D', '#E8D2B5'];
+            for (let i = 0; i < 95; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 120,
+                    w: 6 + Math.random() * 8,
+                    h: 8 + Math.random() * 9,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vy: 2.5 + Math.random() * 4.2,
+                    vx: (Math.random() - 0.5) * 4,
+                    rot: Math.random() * 360,
+                    vrot: (Math.random() - 0.5) * 10,
+                    alpha: 1
+                });
+            }
+
+            if (!confettiRaf) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confettiPieces.forEach((p) => {
+                p.y += p.vy;
+                p.x += p.vx;
+                p.rot += p.vrot;
+                if (p.y > canvas.height * 0.72) {
+                    p.alpha -= 0.016;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            });
+
+            confettiPieces = confettiPieces.filter((p) => p.alpha > 0 && p.y < canvas.height + 30);
+
+            if (confettiPieces.length > 0) {
+                confettiRaf = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiRaf = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
